@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VacQuick</title>
+<style>
+:root{--bg:#f3f6fb;--c:#fff;--ink:#0e1a2e;--m:#5a6a82;--p:#0a5cff;--ok:#12995a;--w:#d98a00;--b:#d23a3a;--l:#e1e7f0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--c:#131d30;--ink:#e8eef9;--m:#93a3bd;--p:#5b9bff;--ok:#3ccf86;--w:#f0b43a;--b:#ff6b6b;--l:#25324a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1220;--c:#131d30;--ink:#e8eef9;--m:#93a3bd;--p:#5b9bff;--ok:#3ccf86;--w:#f0b43a;--b:#ff6b6b;--l:#25324a;color-scheme:dark}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{max-width:480px;margin:0 auto;height:100%;display:flex;flex-direction:column;position:relative}
+.scr{flex:1;display:flex;flex-direction:column;min-height:0}.scr[hidden],.demo[hidden]{display:none}
+.hero{background:linear-gradient(160deg,#0a3fb8,#0a8fd9);color:#fff;padding:48px 24px 36px;border-radius:0 0 28px 28px}
+.hero h1{margin:8px 0 4px;font-size:30px}.hero p{margin:0;opacity:.9}
+.pad{padding:20px}
+.card{background:var(--c);border:1px solid var(--l);border-radius:16px;padding:14px;margin:0 0 12px}
+label{display:block;font-weight:600;margin:12px 0 6px}
+input[type=text],input[type=tel],input[type=number]{width:100%;box-sizing:border-box;padding:13px;border:1px solid var(--l);border-radius:12px;background:var(--c);color:var(--ink);font:inherit}
+.ph{display:flex;gap:8px}.ph b{padding:13px;border:1px solid var(--l);border-radius:12px;background:var(--c)}
+.btn{display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none;border:0;border-radius:12px;padding:13px;margin-top:14px;font:inherit;font-weight:700;background:var(--p);color:#fff;cursor:pointer}
+.btn.s{background:transparent;color:var(--p);border:1px solid var(--p);margin-top:8px;padding:9px;display:inline-block;width:auto}
+.btn.g{background:var(--l);color:var(--ink)}
+.err{color:var(--b);min-height:20px;margin:6px 0 0;font-size:13px}
+#otp{text-align:center;font-size:26px;letter-spacing:10px}
+.demo{background:var(--l);border-radius:10px;padding:10px;text-align:center;margin-top:12px;font-size:13px}
+header{padding:14px 20px;display:flex;justify-content:space-between;align-items:center;background:var(--c);border-bottom:1px solid var(--l)}
+header small{color:var(--m);display:block}
+#v{flex:1;overflow-y:auto;padding:16px}
+nav{display:flex;background:var(--c);border-top:1px solid var(--l)}
+nav button{flex:1;border:0;background:none;color:var(--m);padding:9px 0 8px;font:inherit;font-size:11px;cursor:pointer}
+nav button span{display:block;font-size:19px}
+nav button.on{color:var(--p);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stat{background:var(--c);border:1px solid var(--l);border-radius:14px;padding:10px;text-align:center}
+.stat b{display:block;font-size:20px}.stat small{color:var(--m)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bd{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;color:var(--x);border:1px solid var(--x)}
+.bar{height:8px;background:var(--l);border-radius:9px;overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:var(--x)}
+.t-ok{--x:var(--ok)}.t-w{--x:var(--w)}.t-b{--x:var(--b)}
+.chip{font-size:11px;background:var(--l);border-radius:8px;padding:2px 7px;margin-right:4px}
+.mut{color:var(--m);font-size:13px}
+h3{margin:18px 0 8px;font-size:16px}
+.chk label{display:flex;gap:8px;align-items:center;font-weight:500;margin:8px 0}
+.top{border:2px solid var(--p)}
+a.src{color:var(--p);word-break:break-all;font-size:13px}
+.pill{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--l)}
+</style></head>
+<body><div id="app">
+
+<section class="scr" id="login">
+ <div class="hero"><div style="font-size:38px">🛟</div><h1>VacQuick</h1><p>AI-driven disaster shelter allocation with predictive demand and vulnerability prioritization</p></div>
+ <div class="pad">
+  <label>Mobile number</label>
+  <div class="ph"><b>+63</b><input id="ph" type="tel" inputmode="numeric" placeholder="912 345 6789"></div>
+  <p class="err" id="e1"></p>
+  <button class="btn" onclick="sendOtp()">Send OTP</button>
+  <p class="mut" style="text-align:center;margin-top:18px">We will text a 6-digit code to verify your number.</p>
+ </div>
+</section>
+
+<section class="scr" id="otps" hidden>
+ <div class="hero"><div style="font-size:38px">🔐</div><h1>Verify OTP</h1><p id="sent"></p></div>
+ <div class="pad">
+  <label>Enter 6-digit code</label>
+  <input id="otp" type="tel" inputmode="numeric" maxlength="6" placeholder="••••••">
+  <p class="err" id="e2"></p>
+  <button class="btn" onclick="verify()">Verify &amp; log in</button>
+  <button class="btn g" onclick="sendOtp(true)">Resend code</button>
+  <div class="demo" id="demo"></div>
+ </div>
+</section>
+
+<section class="scr" id="main" hidden>
+ <header><div><b>VacQuick</b><small id="who"></small></div><button class="btn s" style="margin:0" onclick="logout()">Log out</button></header>
+ <div id="v"></div>
+ <nav id="nav"></nav>
+</section>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const S=[
+{id:1,n:"Evac Center A – Central Elementary School",lat:10.3105,lng:123.9490,cap:400,occ:210,med:true,acc:true,r:[5,6,4]},
+{id:2,n:"Evac Center B – National High School Gym",lat:10.3190,lng:123.9610,cap:600,occ:540,med:false,acc:true,r:[3,2,1]},
+{id:3,n:"Evac Center C – Barangay Multipurpose Hall",lat:10.3000,lng:123.9420,cap:250,occ:90,med:false,acc:false,r:[6,5,3]},
+{id:4,n:"Evac Center D – City Sports Complex",lat:10.3260,lng:123.9380,cap:900,occ:610,med:true,acc:true,r:[4,3,2]},
+{id:5,n:"Evac Center E – Parish Covered Court",lat:10.2950,lng:123.9650,cap:300,occ:300,med:false,acc:false,r:[1,2,1]}];
+const st={tab:"home",phone:"",code:"",loc:null,res:null,n:1};
+const A=[["Now","Evacuation Center E is full. Redirecting new arrivals to Center C."],["10 min ago","Flood advisory: avoid low-lying roads near the river."]];
+const pct=s=>Math.round(s.occ/s.cap*100);
+const tn=p=>p>=85?"b":p>=60?"w":"ok";
+const lb=p=>p>=100?"Full":p>=85?"Near full":p>=60?"Filling":"Available";
+const hav=(a,b,c,d)=>{const R=6371,x=Math.PI/180,u=(c-a)*x,v=(d-b)*x,h=Math.sin(u/2)**2+Math.cos(a*x)*Math.cos(c*x)*Math.sin(v/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+const rt=s=>`https://www.google.com/maps/dir/?api=1${st.loc?`&origin=${st.loc[0]},${st.loc[1]}`:""}&destination=${s.lat},${s.lng}&travelmode=driving`;
+const show=id=>{document.querySelectorAll(".scr").forEach(e=>e.hidden=e.id!==id)};
+
+const API=""; /* set to your deployed backend URL, e.g. https://vacquick-api.onrender.com */
+async function sendOtp(re){
+ let v=$("#ph").value.replace(/\D/g,"").replace(/^(63|0)/,"");
+ if(re&&st.phone)v=st.phone.slice(3);
+ if(!/^9\d{9}$/.test(v)){$("#e1").textContent="Enter a valid PH mobile number, e.g. 912 345 6789";return}
+ st.phone="+63"+v;if(API){try{const r=await fetch(API+"/otp/send",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone:st.phone})});if(!r.ok)throw 0;$("#demo").hidden=true}catch(e){$("#e1").textContent="Could not send SMS. Check your connection.";return}}else{st.code=String(100000+Math.floor(Math.random()*900000));$("#demo").hidden=false;$("#demo").textContent="Demo mode – your OTP is "+st.code}
+ $("#sent").textContent="Code sent to "+st.phone;
+ 
+ $("#e2").textContent="";show("otps");
+}
+async function verify(){let ok=false;if(API){try{const r=await fetch(API+"/otp/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone:st.phone,code:$("#otp").value})});ok=r.ok}catch(e){}}else ok=$("#otp").value===st.code;
+ if(ok){try{localStorage.setItem("vq",st.phone)}catch(e){}enter()}
+ else $("#e2").textContent="Incorrect code. Please try again.";
+}
+function logout(){try{localStorage.removeItem("vq")}catch(e){}$("#otp").value="";show("login")}
+async function enter(){$("#who").textContent="Signed in as "+st.phone;show("main");tab("home");
+ if(API)try{const[a,b]=await Promise.all([fetch(API+"/shelters").then(r=>r.json()),fetch(API+"/forecast").then(r=>r.json())]);S.splice(0,S.length,...a);st.fc=b;draw()}catch(e){}}
+const T=[["home","🏠","Home"],["match","🧭","Find shelter"],["sup","📦","Supplies"],["al","🔔","Alerts"]];
+function tab(t){st.tab=t;$("#nav").innerHTML=T.map(x=>`<button class="${x[0]===t?"on":""}" onclick="tab('${x[0]}')"><span>${x[1]}</span>${x[2]}</button>`).join("");draw()}
+
+function draw(){
+ const v=$("#v");
+ if(st.tab==="home"){
+  const cap=S.reduce((a,s)=>a+s.cap,0),oc=S.reduce((a,s)=>a+s.occ,0),av=S.filter(s=>pct(s)<85).length;
+  v.innerHTML=`<div class="grid"><div class="stat"><b>${S.length}</b><small>Shelters</small></div><div class="stat"><b>${Math.round(oc/cap*100)}%</b><small>Occupied</small></div><div class="stat"><b>${av}</b><small>Open</small></div></div>
+  ${st.fc?`<div class="card t-${st.fc.level==="HIGH"?"b":st.fc.level==="MODERATE"?"w":"ok"}"><div class="row"><b>24h demand forecast</b><span class="bd">${st.fc.level}</span></div><div class="mut">Rain ${st.fc.rain} mm · wind ${st.fc.wind} km/h · expected evacuees ${st.fc.evacuees}</div></div>`:""}<div class="row"><h3 style="margin:0">Live shelter capacity</h3><span class="mut">● Live (simulated)</span></div><br>`+
+  S.map(s=>{const p=pct(s),t=tn(p);return `<div class="card t-${t}"><div class="row"><b>${s.n}</b><span class="bd">${lb(p)}</span></div>
+  <div class="bar"><i style="width:${Math.min(p,100)}%"></i></div>
+  <div class="row"><span class="mut">${s.occ} / ${s.cap} evacuees (${p}%)</span><span>${s.med?'<span class="chip">Medical</span>':""}${s.acc?'<span class="chip">Accessible</span>':""}</span></div>
+  <a class="btn s" href="${rt(s)}" target="_blank" rel="noopener">🗺️ Route in Google Maps</a></div>`}).join("");
+ }
+ if(st.tab==="match"){
+  v.innerHTML=`<div class="card"><b>Evacuee intake</b><label>Number of people</label><input id="fs" type="number" min="1" value="${st.n}">
+  <div class="chk"><label><input type="checkbox" id="el">Elderly member</label><label><input type="checkbox" id="pw">Person with disability</label><label><input type="checkbox" id="md">Urgent medical need</label></div>
+  <button class="btn" onclick="match()">Find best shelter</button></div><div id="res"></div>`;
+  if(st.res)showRes();
+ }
+ if(st.tab==="sup"){
+  v.innerHTML=`<p class="mut">Sample stock levels (days of supply). Low stock triggers an alert to responders.</p>`+S.map(s=>`<div class="card"><b>${s.n}</b>`+
+  [["🍚 Food",s.r[0]],["💧 Water",s.r[1]],["💊 Medicine",s.r[2]]].map(x=>{const t=x[1]<=1?"b":x[1]<=3?"w":"ok";return `<div class="t-${t}"><div class="row"><span>${x[0]}</span><span class="bd">${x[1]} day${x[1]>1?"s":""}${x[1]<=1?" – LOW":""}</span></div><div class="bar"><i style="width:${Math.min(x[1]*12,100)}%"></i></div></div>`}).join("")+`</div>`).join("")+
+  `<h3>Data sources &amp; authorities to connect</h3><p class="mut">Where each real dataset comes from. “Public” can be used right away; “Needs MOA” requires a data-sharing agreement with the office.</p>`+
+  [["Local CDRRMO / MDRRMO","Official evacuation center list, capacity, live occupancy – your primary source","Needs MOA","https://www.ndrrmc.gov.ph"],
+   ["NDRRMC / OCD","National situation reports, evacuee counts per region","Public","https://www.ndrrmc.gov.ph"],
+   ["DSWD (DROMIC)","Family food packs and relief stockpile reports","Needs MOA","https://www.dswd.gov.ph"],
+   ["DOH","Medicine supply, health facility and hospital data","Needs MOA","https://doh.gov.ph"],
+   ["PAGASA","Typhoon, rainfall and weather warnings (for demand forecasting)","Public","https://www.pagasa.dost.gov.ph"],
+   ["UP Project NOAH","Flood hazard maps for safe route selection","Public","https://noah.up.edu.ph"],
+   ["PHIVOLCS / MGB","Earthquake, volcano and landslide hazard maps","Public","https://www.phivolcs.dost.gov.ph"],
+   ["PSA","Barangay population and demographics (elderly, PWD estimates)","Public","https://psa.gov.ph"],
+   ["Google Maps Platform","Directions API and Maps SDK for live routing","API key","https://developers.google.com/maps"]]
+  .map(x=>`<div class="card"><div class="row"><b>${x[0]}</b><span class="pill">${x[2]}</span></div><div class="mut">${x[1]}</div><a class="src" href="${x[3]}" target="_blank" rel="noopener">${x[3]}</a></div>`).join("");
+ }
+ if(st.tab==="al"){
+  v.innerHTML=`<button class="btn" style="margin:0 0 12px" onclick="A.unshift(['Now','Test SMS sent to registered evacuees: shelter availability update.']);draw()">Simulate SMS broadcast</button>`+
+  A.map(a=>`<div class="card"><div class="mut">${a[0]}</div>${a[1]}</div>`).join("");
+ }
+}
+function match(){
+ st.n=Math.max(1,+$("#fs").value||1);st.f={el:$("#el").checked,pw:$("#pw").checked,md:$("#md").checked};
+ const go=l=>{st.loc=l||st.loc||[10.309,123.95];calc();showRes()};
+ navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>go([p.coords.latitude,p.coords.longitude]),()=>go(),{timeout:4000}):go();
+}
+function calc(){
+ const f=st.f,vul=f.el||f.pw||f.md,L=st.loc;
+ st.res=S.filter(s=>s.cap-s.occ>=st.n).map(s=>{const d=hav(L[0],L[1],s.lat,s.lng),p=pct(s);let sc=100-d*8-p*.3;const why=[d.toFixed(1)+" km away",(s.cap-s.occ)+" slots free"];
+  if(vul&&s.med){sc+=25;why.push("Medical post on site")}
+  if(f.pw&&s.acc){sc+=20;why.push("Accessible facilities")}
+  return{s,sc,why}}).sort((a,b)=>b.sc-a.sc).slice(0,3);
+}
+function showRes(){
+ const el=$("#res");if(!el)return;
+ if(!st.res.length){el.innerHTML=`<div class="card">No shelter has enough free slots. Alert the LGU for overflow sites.</div>`;return}
+ el.innerHTML=`<h3>Recommended</h3>`+st.res.map((r,i)=>`<div class="card ${i?"":"top"}"><div class="row"><b>${i?"Option "+(i+1):"Best match"}: ${r.s.n}</b></div>
+ <div class="mut" style="margin:4px 0">${r.why.join(" · ")}</div>
+ <a class="btn s" href="${rt(r.s)}" target="_blank" rel="noopener">🗺️ Route</a> <button class="btn s" onclick="reserve(${r.s.id})">Reserve ${st.n} slot${st.n>1?"s":""}</button></div>`).join("")+`<p class="mut">Ranking weighs distance, crowding, and vulnerability needs (medical post, accessibility). Using ${navigator.geolocation?"your location or a default point":"a default point"}.</p>`;
+}
+function reserve(id){const s=S.find(x=>x.id===id);s.occ=Math.min(s.cap,s.occ+st.n);A.unshift(["Now","Reserved "+st.n+" slot(s) at "+s.n+". Confirmation SMS sent to "+st.phone+"."]);st.res=null;tab("home")}
+setInterval(()=>{if(API)return;S.forEach(s=>{s.occ=Math.max(0,Math.min(s.cap,s.occ+Math.round(Math.random()*4-1.5)))});if(st.tab==="home"&&!$("#main").hidden)draw()},5000);
+try{const p=localStorage.getItem("vq");if(p){st.phone=p;enter()}}catch(e){}
+</script></body></html>
