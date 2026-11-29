@@ -11,7 +11,7 @@ app.post("/otp/send", async (req, res) => {
   if (!/^\+639\d{9}$/.test(phone)) return res.status(400).json({ error: "bad number" });
   const prev = otps.get(phone);
   if (prev && Date.now() - prev.sent < 30000) return res.status(429).json({ error: "wait 30s" });
-  const code = String(crypto.randomInt(100000, 1000000));
+  const code = E.DEMO_CODE || String(crypto.randomInt(100000, 1000000));
   otps.set(phone, { hash: hash(code), exp: Date.now() + 5 * 60000, tries: 0, sent: Date.now() });
   if (!E.SEMAPHORE_KEY) { console.log(`[DEV] OTP for ${phone}: ${code}`); return res.json({ ok: true, dev: true }); }
   try {
