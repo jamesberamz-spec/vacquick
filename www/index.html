@@ -94,7 +94,7 @@ const hav=(a,b,c,d)=>{const R=6371,x=Math.PI/180,u=(c-a)*x,v=(d-b)*x,h=Math.sin(
 const rt=s=>`https://www.google.com/maps/dir/?api=1${st.loc?`&origin=${st.loc[0]},${st.loc[1]}`:""}&destination=${s.lat},${s.lng}&travelmode=driving`;
 const show=id=>{document.querySelectorAll(".scr").forEach(e=>e.hidden=e.id!==id)};
 
-const API=""; /* set to your deployed backend URL, e.g. https://vacquick-api.onrender.com */
+const API="https://vacquick.onrender.com";
 async function sendOtp(re){
  let v=$("#ph").value.replace(/\D/g,"").replace(/^(63|0)/,"");
  if(re&&st.phone)v=st.phone.slice(3);
