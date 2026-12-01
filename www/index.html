@@ -8,169 +8,260 @@
 :root[data-theme="dark"]{--bg:#0b1220;--c:#131d30;--ink:#e8eef9;--m:#93a3bd;--p:#5b9bff;--ok:#3ccf86;--w:#f0b43a;--b:#ff6b6b;--l:#25324a;color-scheme:dark}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-#app{max-width:480px;margin:0 auto;height:100%;display:flex;flex-direction:column;position:relative}
-.scr{flex:1;display:flex;flex-direction:column;min-height:0}.scr[hidden],.demo[hidden]{display:none}
-.hero{background:linear-gradient(160deg,#0a3fb8,#0a8fd9);color:#fff;padding:48px 24px 36px;border-radius:0 0 28px 28px}
+#app{max-width:480px;margin:0 auto;height:100%;display:flex;flex-direction:column}
+.scr{flex:1;display:flex;flex-direction:column;min-height:0;overflow-y:auto}.scr[hidden],.demo[hidden]{display:none}
+.hero{position:relative;background:linear-gradient(160deg,#0a3fb8,#0a8fd9);color:#fff;padding:48px 24px 32px;border-radius:0 0 28px 28px}
 .hero h1{margin:8px 0 4px;font-size:30px}.hero p{margin:0;opacity:.9}
+.lg{position:absolute;top:14px;right:14px;margin:0!important;color:#fff!important;border-color:#fff!important;padding:5px 12px!important}
 .pad{padding:20px}
 .card{background:var(--c);border:1px solid var(--l);border-radius:16px;padding:14px;margin:0 0 12px}
 label{display:block;font-weight:600;margin:12px 0 6px}
 input[type=text],input[type=tel],input[type=number]{width:100%;box-sizing:border-box;padding:13px;border:1px solid var(--l);border-radius:12px;background:var(--c);color:var(--ink);font:inherit}
 .ph{display:flex;gap:8px}.ph b{padding:13px;border:1px solid var(--l);border-radius:12px;background:var(--c)}
-.btn{display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none;border:0;border-radius:12px;padding:13px;margin-top:14px;font:inherit;font-weight:700;background:var(--p);color:#fff;cursor:pointer}
+.btn{display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none;border:0;border-radius:12px;padding:13px;margin-top:12px;font:inherit;font-weight:700;background:var(--p);color:#fff;cursor:pointer}
 .btn.s{background:transparent;color:var(--p);border:1px solid var(--p);margin-top:8px;padding:9px;display:inline-block;width:auto}
 .btn.g{background:var(--l);color:var(--ink)}
 .err{color:var(--b);min-height:20px;margin:6px 0 0;font-size:13px}
 #otp{text-align:center;font-size:26px;letter-spacing:10px}
 .demo{background:var(--l);border-radius:10px;padding:10px;text-align:center;margin-top:12px;font-size:13px}
-header{padding:14px 20px;display:flex;justify-content:space-between;align-items:center;background:var(--c);border-bottom:1px solid var(--l)}
+header{padding:12px 16px;display:flex;justify-content:space-between;align-items:center;background:var(--c);border-bottom:1px solid var(--l)}
 header small{color:var(--m);display:block}
+header .btn.s{margin:0 0 0 6px;padding:6px 10px}
 #v{flex:1;overflow-y:auto;padding:16px}
 nav{display:flex;background:var(--c);border-top:1px solid var(--l)}
 nav button{flex:1;border:0;background:none;color:var(--m);padding:9px 0 8px;font:inherit;font-size:11px;cursor:pointer}
-nav button span{display:block;font-size:19px}
-nav button.on{color:var(--p);font-weight:700}
+nav button span{display:block;font-size:19px}nav button.on{color:var(--p);font-weight:700}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
 .stat{background:var(--c);border:1px solid var(--l);border-radius:14px;padding:10px;text-align:center}
 .stat b{display:block;font-size:20px}.stat small{color:var(--m)}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.bd{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;color:var(--x);border:1px solid var(--x)}
+.bd{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;color:var(--x);border:1px solid var(--x);white-space:nowrap}
 .bar{height:8px;background:var(--l);border-radius:9px;overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:var(--x)}
 .t-ok{--x:var(--ok)}.t-w{--x:var(--w)}.t-b{--x:var(--b)}
-.chip{font-size:11px;background:var(--l);border-radius:8px;padding:2px 7px;margin-right:4px}
-.mut{color:var(--m);font-size:13px}
-h3{margin:18px 0 8px;font-size:16px}
+.chip{font-size:11px;background:var(--l);border-radius:8px;padding:2px 7px;margin-left:4px}
+.mut{color:var(--m);font-size:13px}h3{margin:18px 0 8px;font-size:16px}
 .chk label{display:flex;gap:8px;align-items:center;font-weight:500;margin:8px 0}
 .top{border:2px solid var(--p)}
 a.src{color:var(--p);word-break:break-all;font-size:13px}
 .pill{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--l)}
+.wx{border-radius:20px;padding:16px;color:#fff;margin-bottom:12px;background:linear-gradient(150deg,#0a3fb8,#0a8fd9)}
+.wx.w{background:linear-gradient(150deg,#b46a00,#e6a100)}.wx.b{background:linear-gradient(150deg,#a51f1f,#e0453a)}
+.wx .big{font-size:42px;font-weight:700;line-height:1.1}
+.d3{display:flex;gap:8px;margin-top:12px}.d3 div{flex:1;background:rgba(255,255,255,.18);border-radius:12px;padding:8px 4px;text-align:center;font-size:12px}
 </style></head>
 <body><div id="app">
 
 <section class="scr" id="login">
- <div class="hero"><div style="font-size:38px">🛟</div><h1>VacQuick</h1><p>AI-driven disaster shelter allocation with predictive demand and vulnerability prioritization</p></div>
+ <div class="hero"><button class="btn s lg" onclick="setL()"></button><div style="font-size:38px">🛟</div><h1>VacQuick</h1><p data-i="tag"></p></div>
  <div class="pad">
-  <label>Mobile number</label>
+  <label data-i="mob"></label>
   <div class="ph"><b>+63</b><input id="ph" type="tel" inputmode="numeric" placeholder="912 345 6789"></div>
   <p class="err" id="e1"></p>
-  <button class="btn" onclick="sendOtp()">Send OTP</button>
-  <p class="mut" style="text-align:center;margin-top:18px">We will text a 6-digit code to verify your number.</p>
+  <button class="btn" onclick="sendOtp()" data-i="send"></button>
+  <p class="mut" style="text-align:center;margin-top:18px" data-i="sms"></p>
  </div>
 </section>
 
 <section class="scr" id="otps" hidden>
- <div class="hero"><div style="font-size:38px">🔐</div><h1>Verify OTP</h1><p id="sent"></p></div>
+ <div class="hero"><button class="btn s lg" onclick="setL()"></button><div style="font-size:38px">🔐</div><h1 data-i="ver"></h1><p id="sent"></p></div>
  <div class="pad">
-  <label>Enter 6-digit code</label>
+  <label data-i="code"></label>
   <input id="otp" type="tel" inputmode="numeric" maxlength="6" placeholder="••••••">
   <p class="err" id="e2"></p>
-  <button class="btn" onclick="verify()">Verify &amp; log in</button>
-  <button class="btn g" onclick="sendOtp(true)">Resend code</button>
+  <button class="btn" onclick="verify()" data-i="login"></button>
+  <button class="btn g" onclick="sendOtp(true)" data-i="resend"></button>
   <div class="demo" id="demo"></div>
  </div>
 </section>
 
-<section class="scr" id="main" hidden>
- <header><div><b>VacQuick</b><small id="who"></small></div><button class="btn s" style="margin:0" onclick="logout()">Log out</button></header>
+<section class="scr" id="perm" hidden>
+ <div class="hero"><button class="btn s lg" onclick="setL()"></button><div style="font-size:38px">📍</div><h1 data-i="permT"></h1><p data-i="permP"></p></div>
+ <div class="pad">
+  <div class="card">📍 <span data-i="permL"></span></div>
+  <div class="card">🔔 <span data-i="permN"></span></div>
+  <button class="btn" onclick="allow()" data-i="allow"></button>
+  <button class="btn g" onclick="skip()" data-i="skip"></button>
+ </div>
+</section>
+
+<section class="scr" id="main" hidden style="overflow:hidden">
+ <header><div><b>VacQuick</b><small id="who"></small></div><div><button class="btn s lg" style="position:static" onclick="setL()"></button><button class="btn s" onclick="logout()" data-i="out"></button></div></header>
  <div id="v"></div>
  <nav id="nav"></nav>
 </section>
 </div>
 
 <script>
-const $=s=>document.querySelector(s);
+const $=s=>document.querySelector(s),API="https://vacquick.onrender.com",R=10; // API="" = offline demo mode; R = search radius in km
+let L="en";try{L=localStorage.getItem("vqL")||"en"}catch(e){}
+const D={
+tag:["AI-driven disaster shelter allocation","AI-driven na paglalaan ng evacuation center"],
+mob:["Mobile number","Numero ng mobile"],send:["Send OTP","Magpadala ng OTP"],sms:["We will text a 6-digit code.","Magpapadala kami ng 6-digit na code."],
+ver:["Verify OTP","I-verify ang OTP"],code:["Enter 6-digit code","Ilagay ang 6-digit na code"],login:["Verify & log in","I-verify at mag-log in"],resend:["Resend code","Ipadala ulit"],out:["Log out","Mag-log out"],
+bad:["Enter a valid PH mobile number, e.g. 912 345 6789","Maglagay ng tamang PH number, hal. 912 345 6789"],wrong:["Incorrect code. Please try again.","Maling code. Subukan ulit."],sendErr:["Could not send the code. Check your connection.","Hindi naipadala ang code. Suriin ang koneksyon."],
+sent:["Code sent to","Ipinadala ang code sa"],demo:["Demo mode – your OTP is","Demo mode – ang OTP mo ay"],who:["Signed in as","Naka-sign in bilang"],
+permT:["Stay safe","Manatiling ligtas"],permP:["Allow access so VacQuick can find shelters near you and warn you.","Payagan para makahanap ang VacQuick ng malalapit na shelter at makapagbabala."],
+permL:["Location – nearest evacuation centers, routes and local weather.","Lokasyon – pinakamalapit na evacuation center, ruta at lagay ng panahon."],
+permN:["Notifications – alerts for earthquakes, storms, floods and fires.","Mga abiso – babala sa lindol, bagyo, baha at sunog."],allow:["Allow","Payagan"],skip:["Not now","Huwag muna"],
+home:["Home","Home"],find:["Find shelter","Humanap"],sup:["Supplies","Suplay"],al:["Alerts","Abiso"],
+LOW:["Low risk","Mababang panganib"],MODERATE:["Moderate risk","Katamtamang panganib"],HIGH:["High risk","Mataas na panganib"],
+wxLoad:["Loading weather…","Kinukuha ang lagay ng panahon…"],wxErr:["Weather unavailable. Check your internet.","Walang datos ng panahon. Suriin ang internet."],risk:["24h risk","Panganib sa 24 oras"],exp:["Expected evacuees","Inaasahang evacuee"],
+shel:["Shelters","Shelter"],occ:["Occupied","Okupado"],open:["Open","Bukas"],live:["Evacuation centers near you","Mga evacuation center malapit sa iyo"],
+none:["No registered evacuation centers within 10 km of you yet. Your CDRRMO or LGU needs to add them.","Wala pang nakarehistrong evacuation center sa loob ng 10 km. Kailangang idagdag ito ng CDRRMO o LGU."],
+locNeed:["Turn on location to see the nearest evacuation centers and local weather.","I-on ang lokasyon para makita ang pinakamalapit na evacuation center at lagay ng panahon."],locBtn:["Enable location","I-on ang lokasyon"],
+avail:["Available","Bakante"],fill:["Filling","Napupuno"],near:["Near full","Halos puno"],full:["Full","Puno"],med:["Medical","Medikal"],acc:["Accessible","Accessible"],ppl:["evacuees","evacuee"],
+route:["🗺️ Route in Google Maps","🗺️ Ruta sa Google Maps"],km:["km away","km ang layo"],sample:["Sample data. Real centers come from your CDRRMO list.","Sample data. Manggagaling ang totoong listahan sa CDRRMO."],
+intake:["Evacuee intake","Pagpaparehistro ng evacuee"],nppl:["Number of people","Bilang ng tao"],eld:["Elderly member","May senior citizen"],pwd:["Person with disability","May PWD"],mnd:["Urgent medical need","May agarang medikal na pangangailangan"],
+findBtn:["Find best shelter","Hanapin ang pinakamainam"],rec:["Recommended","Inirerekomenda"],best:["Best match","Pinakamainam"],opt:["Option","Opsyon"],slots:["slots free","bakante"],
+medPost:["Medical post on site","May medical post"],accOk:["Accessible facilities","Accessible ang pasilidad"],resv:["Reserve","Mag-reserve"],resvD:["Reserved slots:","Naka-reserve na slot:"],
+nofit:["No nearby shelter has enough free slots. Alert the LGU for overflow sites.","Walang malapit na shelter na may sapat na bakante. Ipaalam sa LGU."],rank:["Ranking weighs distance, crowding and special needs.","Batay ang ranggo sa layo, dami ng tao at espesyal na pangangailangan."],
+stock:["Sample stock levels (days of supply). Low stock alerts responders.","Sample na antas ng suplay (araw). Binabalaan ang responders kapag mababa."],food:["Food","Pagkain"],water:["Water","Tubig"],medi:["Medicine","Gamot"],day:["day(s)","araw"],lowT:["LOW","MABABA"],
+src:["Data sources & authorities to connect","Mga pinagkukunan ng datos"],srcP:["“Public” can be used now; “Needs MOA” needs a data-sharing agreement.","Magagamit agad ang “Public”; kailangan ng kasunduan ang “Needs MOA”."],pub:["Public","Public"],moa:["Needs MOA","Kailangan ng MOA"],key:["API key","API key"],
+settings:["Settings","Mga setting"],langL:["Language","Wika"],notifOn:["Notifications: ON","Abiso: NAKA-ON"],notifOff:["Notifications: OFF – tap to enable","Abiso: NAKA-OFF – pindutin para i-on"],upLoc:["Update my location","I-update ang lokasyon ko"],
+test:["Send test alert","Magpadala ng test na abiso"],testB:["This is a test alert from VacQuick.","Ito ay test na abiso mula sa VacQuick."],noAl:["No alerts yet.","Wala pang abiso."],
+eqT:["🌍 Earthquake nearby","🌍 Lindol sa malapit"],eqB:["Drop, cover and hold on. Check for damage before going back inside.","Dumapa, magtago at kumapit. Suriin ang pinsala bago bumalik sa loob."],
+wxAl:["⚠️ Weather warning","⚠️ Babala sa panahon"],wxB:["Heavy rain or strong wind expected in the next 24 hours. Be ready to evacuate if advised.","Inaasahan ang malakas na ulan o hangin sa susunod na 24 oras. Maghanda kung ipag-utos ang paglikas."],
+ty_fire:["🔥 Fire alert","🔥 Babala sa sunog"],ty_storm:["🌀 Storm alert","🌀 Babala sa bagyo"],ty_flood:["🌊 Flood alert","🌊 Babala sa baha"],ty_quake:["🌍 Earthquake alert","🌍 Babala sa lindol"],ty_other:["📢 Alert","📢 Abiso"]};
+const t=k=>(D[k]||[k,k])[L==="fil"?1:0];
 const S=[
-{id:1,n:"Evac Center A – Central Elementary School",lat:10.3105,lng:123.9490,cap:400,occ:210,med:true,acc:true,r:[5,6,4]},
-{id:2,n:"Evac Center B – National High School Gym",lat:10.3190,lng:123.9610,cap:600,occ:540,med:false,acc:true,r:[3,2,1]},
-{id:3,n:"Evac Center C – Barangay Multipurpose Hall",lat:10.3000,lng:123.9420,cap:250,occ:90,med:false,acc:false,r:[6,5,3]},
-{id:4,n:"Evac Center D – City Sports Complex",lat:10.3260,lng:123.9380,cap:900,occ:610,med:true,acc:true,r:[4,3,2]},
-{id:5,n:"Evac Center E – Parish Covered Court",lat:10.2950,lng:123.9650,cap:300,occ:300,med:false,acc:false,r:[1,2,1]}];
-const st={tab:"home",phone:"",code:"",loc:null,res:null,n:1};
-const A=[["Now","Evacuation Center E is full. Redirecting new arrivals to Center C."],["10 min ago","Flood advisory: avoid low-lying roads near the river."]];
-const pct=s=>Math.round(s.occ/s.cap*100);
-const tn=p=>p>=85?"b":p>=60?"w":"ok";
-const lb=p=>p>=100?"Full":p>=85?"Near full":p>=60?"Filling":"Available";
-const hav=(a,b,c,d)=>{const R=6371,x=Math.PI/180,u=(c-a)*x,v=(d-b)*x,h=Math.sin(u/2)**2+Math.cos(a*x)*Math.cos(c*x)*Math.sin(v/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
-const rt=s=>`https://www.google.com/maps/dir/?api=1${st.loc?`&origin=${st.loc[0]},${st.loc[1]}`:""}&destination=${s.lat},${s.lng}&travelmode=driving`;
-const show=id=>{document.querySelectorAll(".scr").forEach(e=>e.hidden=e.id!==id)};
+{id:1,n:"Sample Center M1",g:"Mandaue",lat:10.3280,lng:123.9330,cap:400,occ:210,med:true,acc:true,r:[5,6,4]},
+{id:2,n:"Sample Center M2",g:"Mandaue",lat:10.3190,lng:123.9150,cap:600,occ:540,med:false,acc:true,r:[3,2,1]},
+{id:3,n:"Sample Center M3",g:"Mandaue",lat:10.3350,lng:123.9250,cap:250,occ:90,med:false,acc:false,r:[6,5,3]},
+{id:4,n:"Sample Center L1",g:"Lapu-Lapu",lat:10.3105,lng:123.9490,cap:400,occ:210,med:true,acc:true,r:[5,6,4]},
+{id:5,n:"Sample Center L2",g:"Lapu-Lapu",lat:10.3190,lng:123.9610,cap:600,occ:540,med:false,acc:true,r:[3,2,1]},
+{id:6,n:"Sample Center L3",g:"Lapu-Lapu",lat:10.3000,lng:123.9420,cap:250,occ:90,med:false,acc:false,r:[6,5,3]}];
+const st={tab:"home",phone:"",code:"",loc:null,res:null,n:1,wx:null,fc:null,nOk:false},A=[];
+const pct=s=>Math.round(s.occ/s.cap*100),tn=p=>p>=85?"b":p>=60?"w":"ok",lb=p=>t(p>=100?"full":p>=85?"near":p>=60?"fill":"avail");
+const hav=(a,b,c,d)=>{const x=Math.PI/180,u=(c-a)*x,v=(d-b)*x,h=Math.sin(u/2)**2+Math.cos(a*x)*Math.cos(c*x)*Math.sin(v/2)**2;return 12742*Math.asin(Math.sqrt(h))};
+const near=()=>st.loc?S.map(s=>({...s,d:hav(st.loc[0],st.loc[1],s.lat,s.lng)})).filter(s=>s.d<=R).sort((a,b)=>a.d-b.d):[];
+const rt=s=>`https://www.google.com/maps/dir/?api=1&origin=${st.loc[0]},${st.loc[1]}&destination=${s.lat},${s.lng}&travelmode=driving`;
+const show=id=>document.querySelectorAll(".scr").forEach(e=>e.hidden=e.id!==id);
+const LN=()=>window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications;
+const sv=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},ld=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 
-const API="https://vacquick.onrender.com";
+function setL(l){L=l||(L==="en"?"fil":"en");sv("vqL",L);applyLang()}
+function applyLang(){document.documentElement.lang=L==="fil"?"fil":"en";
+ document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
+ document.querySelectorAll(".lg").forEach(e=>e.textContent=L==="fil"?"EN":"FIL");
+ if(!$("#main").hidden)tab(st.tab)}
+
+/* ---------- Login ---------- */
 async function sendOtp(re){
- let v=$("#ph").value.replace(/\D/g,"").replace(/^(63|0)/,"");
- if(re&&st.phone)v=st.phone.slice(3);
- if(!/^9\d{9}$/.test(v)){$("#e1").textContent="Enter a valid PH mobile number, e.g. 912 345 6789";return}
- st.phone="+63"+v;if(API){try{const r=await fetch(API+"/otp/send",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone:st.phone})});if(!r.ok)throw 0;$("#demo").hidden=true}catch(e){$("#e1").textContent="Could not send SMS. Check your connection.";return}}else{st.code=String(100000+Math.floor(Math.random()*900000));$("#demo").hidden=false;$("#demo").textContent="Demo mode – your OTP is "+st.code}
- $("#sent").textContent="Code sent to "+st.phone;
- 
- $("#e2").textContent="";show("otps");
+ let v=$("#ph").value.replace(/\D/g,"").replace(/^(63|0)/,"");if(re&&st.phone)v=st.phone.slice(3);
+ if(!/^9\d{9}$/.test(v)){$("#e1").textContent=t("bad");return}
+ st.phone="+63"+v;$("#e2").textContent="";$("#e1").textContent="";
+ if(API){try{const r=await fetch(API+"/otp/send",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone:st.phone})});if(!r.ok)throw 0;$("#demo").hidden=true}catch(e){$("#e1").textContent=t("sendErr");return}}
+ else{st.code=String(100000+Math.floor(Math.random()*900000));$("#demo").hidden=false;$("#demo").textContent=t("demo")+" "+st.code}
+ $("#sent").textContent=t("sent")+" "+st.phone;show("otps");
 }
-async function verify(){let ok=false;if(API){try{const r=await fetch(API+"/otp/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone:st.phone,code:$("#otp").value})});ok=r.ok}catch(e){}}else ok=$("#otp").value===st.code;
- if(ok){try{localStorage.setItem("vq",st.phone)}catch(e){}enter()}
- else $("#e2").textContent="Incorrect code. Please try again.";
+async function verify(){
+ let ok=false;
+ if(API){try{const r=await fetch(API+"/otp/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone:st.phone,code:$("#otp").value})});ok=r.ok}catch(e){}}else ok=$("#otp").value===st.code;
+ if(!ok){$("#e2").textContent=t("wrong");return}
+ sv("vq",st.phone);ld("vqP")?enter():show("perm");
 }
 function logout(){try{localStorage.removeItem("vq")}catch(e){}$("#otp").value="";show("login")}
-async function enter(){$("#who").textContent="Signed in as "+st.phone;show("main");tab("home");
- if(API)try{const[a,b]=await Promise.all([fetch(API+"/shelters").then(r=>r.json()),fetch(API+"/forecast").then(r=>r.json())]);S.splice(0,S.length,...a);st.fc=b;draw()}catch(e){}}
-const T=[["home","🏠","Home"],["match","🧭","Find shelter"],["sup","📦","Supplies"],["al","🔔","Alerts"]];
-function tab(t){st.tab=t;$("#nav").innerHTML=T.map(x=>`<button class="${x[0]===t?"on":""}" onclick="tab('${x[0]}')"><span>${x[1]}</span>${x[2]}</button>`).join("");draw()}
 
+/* ---------- Permissions ---------- */
+const getLoc=()=>new Promise(r=>{if(!navigator.geolocation)return r();navigator.geolocation.getCurrentPosition(p=>{st.loc=[p.coords.latitude,p.coords.longitude];r()},()=>r(),{timeout:10000,maximumAge:60000})});
+async function askNotif(){try{const n=LN();if(n){st.nOk=(await n.requestPermissions()).display==="granted"}else if("Notification" in window){st.nOk=(await Notification.requestPermission())==="granted"}}catch(e){}}
+async function checkNotif(){try{const n=LN();if(n)st.nOk=(await n.checkPermissions()).display==="granted";else if("Notification" in window)st.nOk=Notification.permission==="granted"}catch(e){}}
+async function allow(){sv("vqP","1");await getLoc();await askNotif();enter()}
+function skip(){sv("vqP","s");enter()}
+async function enLoc(){await getLoc();refresh()}
+async function enN(){await askNotif();draw()}
+
+async function enter(){$("#who").textContent=t("who")+" "+st.phone;show("main");tab("home");applyLang();await checkNotif();if(ld("vqP")==="1")await getLoc();refresh()}
+
+/* ---------- Alerts / notifications ---------- */
+function fresh(id){let s=[];try{s=JSON.parse(ld("vqS")||"[]")}catch(e){}if(s.includes(id))return false;s.push(id);sv("vqS",JSON.stringify(s.slice(-80)));return true}
+async function notify(ti,bo){
+ A.unshift([new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}),ti+" – "+bo]);if(st.tab==="al")draw();
+ try{const n=LN();if(n&&st.nOk)await n.schedule({notifications:[{id:Math.floor(Math.random()*2e9),title:ti,body:bo}]});else if(st.nOk&&"Notification" in window)new Notification(ti,{body:bo})}catch(e){}
+}
+async function hz(){
+ if(st.loc)try{const[a,b]=st.loc,s=new Date(Date.now()-864e5).toISOString().slice(0,19);
+  const q=await(await fetch(`https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&latitude=${a}&longitude=${b}&maxradiuskm=300&minmagnitude=4&starttime=${s}&orderby=time&limit=3`)).json();
+  q.features.forEach(f=>{if(fresh("q"+f.id))notify(t("eqT"),"M"+f.properties.mag+" – "+f.properties.place+". "+t("eqB"))})}catch(e){}
+ if(API)try{(await(await fetch(API+"/alerts")).json()).forEach(x=>{if(fresh("a"+x.id))notify(t("ty_"+x.type)===("ty_"+x.type)?t("ty_other"):t("ty_"+x.type),(L==="fil"?x.fil:x.en)||x.en)})}catch(e){}
+}
+
+/* ---------- Weather ---------- */
+const WC=c=>c===0?["☀️","Clear","Maaliwalas"]:c<=3?["⛅","Partly cloudy","Bahagyang maulap"]:c<=48?["🌫️","Foggy","Mahamog"]:c<=67?["🌧️","Rain","Ulan"]:c<=82?["🌦️","Showers","Pag-ulan"]:["⛈️","Thunderstorm","Pagkulog at pagkidlat"];
+async function loadWx(){
+ if(!st.loc)return;st.wxErr=0;
+ try{const[a,b]=st.loc,d=await(await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${a}&longitude=${b}&current=temperature_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max&forecast_days=3&timezone=auto`)).json();
+  const rain=Math.max(d.daily.precipitation_sum[0],d.daily.precipitation_sum[1]),wind=Math.max(d.daily.wind_speed_10m_max[0],d.daily.wind_speed_10m_max[1]);
+  st.wx={d,rain:Math.round(rain),wind:Math.round(wind),lv:rain>=100||wind>=118?"HIGH":rain>=30||wind>=60?"MODERATE":"LOW"};
+  if(st.wx.lv!=="LOW"&&fresh("w"+st.wx.lv+new Date().toDateString()))notify(t("wxAl"),t("wxB"))}catch(e){st.wxErr=1}
+ if(st.tab==="home")draw();
+}
+function wxCard(){
+ const w=st.wx;if(!w)return `<div class="card mut">${t(st.wxErr?"wxErr":"wxLoad")}</div>`;
+ const d=w.d,c=WC(d.current.weather_code),i=L==="fil"?2:1;
+ return `<div class="wx ${w.lv==="HIGH"?"b":w.lv==="MODERATE"?"w":""}"><div class="row"><div><div class="big">${c[0]} ${Math.round(d.current.temperature_2m)}°C</div><div>${c[i]}</div></div><span class="bd" style="--x:#fff">${t(w.lv)}</span></div>
+ <div style="margin-top:8px">🌧 ${d.daily.precipitation_probability_max[0]}% · ${w.rain} mm · 💨 ${w.wind} km/h</div>
+ <div class="d3">${d.daily.time.map((x,k)=>{const q=WC(d.daily.weather_code[k]);return `<div><b>${new Date(x).toLocaleDateString(L==="fil"?"fil-PH":"en-PH",{weekday:"short"})}</b><br>${q[0]}<br>${Math.round(d.daily.temperature_2m_max[k])}°/${Math.round(d.daily.temperature_2m_min[k])}°<br>${d.daily.precipitation_sum[k]} mm</div>`}).join("")}</div>
+ <div style="margin-top:8px;font-size:12px;opacity:.9">${t("risk")}: ${t(w.lv)}${st.fc&&st.fc.evacuees!=null?" · "+t("exp")+": "+st.fc.evacuees:""}</div></div>`;
+}
+
+/* ---------- Data ---------- */
+async function srv(){
+ if(API)try{const a=await(await fetch(API+"/shelters")).json();if(Array.isArray(a))S.splice(0,S.length,...a);
+  if(st.loc){const f=await(await fetch(`${API}/forecast?lat=${st.loc[0]}&lng=${st.loc[1]}`)).json();if(f.level)st.fc=f}}catch(e){}
+ if(st.tab==="home")draw();
+}
+function refresh(){draw();loadWx();hz();srv()}
+
+/* ---------- Views ---------- */
+const T=[["home","🏠"],["match","🧭"],["sup","📦"],["al","🔔"]];
+function tab(k){st.tab=k;$("#nav").innerHTML=T.map(x=>`<button class="${x[0]===k?"on":""}" onclick="tab('${x[0]}')"><span>${x[1]}</span>${t(x[0]==="match"?"find":x[0])}</button>`).join("");draw()}
+const locCard=()=>`<div class="card"><div>${t("locNeed")}</div><button class="btn" onclick="enLoc()">${t("locBtn")}</button></div>`;
+const noneCard=()=>st.loc?`<div class="card">${t("none")}</div>`:locCard();
+const card=s=>{const p=pct(s),x=tn(p);return `<div class="card t-${x}"><div class="row"><b>${s.n}${s.g?` <span class="chip">${s.g}</span>`:""}</b><span class="bd">${lb(p)}</span></div><div class="bar"><i style="width:${Math.min(p,100)}%"></i></div>
+<div class="row"><span class="mut">${s.occ}/${s.cap} ${t("ppl")} · ${s.d.toFixed(1)} ${t("km")}</span><span>${s.med?`<span class="chip">${t("med")}</span>`:""}${s.acc?`<span class="chip">${t("acc")}</span>`:""}</span></div>
+<a class="btn s" href="${rt(s)}" target="_blank" rel="noopener">${t("route")}</a></div>`};
 function draw(){
- const v=$("#v");
+ const v=$("#v"),n=near();
  if(st.tab==="home"){
-  const cap=S.reduce((a,s)=>a+s.cap,0),oc=S.reduce((a,s)=>a+s.occ,0),av=S.filter(s=>pct(s)<85).length;
-  v.innerHTML=`<div class="grid"><div class="stat"><b>${S.length}</b><small>Shelters</small></div><div class="stat"><b>${Math.round(oc/cap*100)}%</b><small>Occupied</small></div><div class="stat"><b>${av}</b><small>Open</small></div></div>
-  ${st.fc?`<div class="card t-${st.fc.level==="HIGH"?"b":st.fc.level==="MODERATE"?"w":"ok"}"><div class="row"><b>24h demand forecast</b><span class="bd">${st.fc.level}</span></div><div class="mut">Rain ${st.fc.rain} mm · wind ${st.fc.wind} km/h · expected evacuees ${st.fc.evacuees}</div></div>`:""}<div class="row"><h3 style="margin:0">Live shelter capacity</h3><span class="mut">● Live (simulated)</span></div><br>`+
-  S.map(s=>{const p=pct(s),t=tn(p);return `<div class="card t-${t}"><div class="row"><b>${s.n}</b><span class="bd">${lb(p)}</span></div>
-  <div class="bar"><i style="width:${Math.min(p,100)}%"></i></div>
-  <div class="row"><span class="mut">${s.occ} / ${s.cap} evacuees (${p}%)</span><span>${s.med?'<span class="chip">Medical</span>':""}${s.acc?'<span class="chip">Accessible</span>':""}</span></div>
-  <a class="btn s" href="${rt(s)}" target="_blank" rel="noopener">🗺️ Route in Google Maps</a></div>`}).join("");
+  const cap=n.reduce((a,s)=>a+s.cap,0),oc=n.reduce((a,s)=>a+s.occ,0);
+  v.innerHTML=wxCard()+(n.length?`<div class="grid"><div class="stat"><b>${n.length}</b><small>${t("shel")}</small></div><div class="stat"><b>${Math.round(oc/cap*100)}%</b><small>${t("occ")}</small></div><div class="stat"><b>${n.filter(s=>pct(s)<85).length}</b><small>${t("open")}</small></div></div><h3 style="margin-top:0">${t("live")}</h3>`+n.map(card).join("")+(API?"":""):noneCard())+`<p class="mut">${t("sample")}</p>`;
  }
  if(st.tab==="match"){
-  v.innerHTML=`<div class="card"><b>Evacuee intake</b><label>Number of people</label><input id="fs" type="number" min="1" value="${st.n}">
-  <div class="chk"><label><input type="checkbox" id="el">Elderly member</label><label><input type="checkbox" id="pw">Person with disability</label><label><input type="checkbox" id="md">Urgent medical need</label></div>
-  <button class="btn" onclick="match()">Find best shelter</button></div><div id="res"></div>`;
+  v.innerHTML=`<div class="card"><b>${t("intake")}</b><label>${t("nppl")}</label><input id="fs" type="number" min="1" value="${st.n}"><div class="chk"><label><input type="checkbox" id="el">${t("eld")}</label><label><input type="checkbox" id="pw">${t("pwd")}</label><label><input type="checkbox" id="md">${t("mnd")}</label></div><button class="btn" onclick="match()">${t("findBtn")}</button></div><div id="res"></div>`;
   if(st.res)showRes();
  }
  if(st.tab==="sup"){
-  v.innerHTML=`<p class="mut">Sample stock levels (days of supply). Low stock triggers an alert to responders.</p>`+S.map(s=>`<div class="card"><b>${s.n}</b>`+
-  [["🍚 Food",s.r[0]],["💧 Water",s.r[1]],["💊 Medicine",s.r[2]]].map(x=>{const t=x[1]<=1?"b":x[1]<=3?"w":"ok";return `<div class="t-${t}"><div class="row"><span>${x[0]}</span><span class="bd">${x[1]} day${x[1]>1?"s":""}${x[1]<=1?" – LOW":""}</span></div><div class="bar"><i style="width:${Math.min(x[1]*12,100)}%"></i></div></div>`}).join("")+`</div>`).join("")+
-  `<h3>Data sources &amp; authorities to connect</h3><p class="mut">Where each real dataset comes from. “Public” can be used right away; “Needs MOA” requires a data-sharing agreement with the office.</p>`+
-  [["Local CDRRMO / MDRRMO","Official evacuation center list, capacity, live occupancy – your primary source","Needs MOA","https://www.ndrrmc.gov.ph"],
-   ["NDRRMC / OCD","National situation reports, evacuee counts per region","Public","https://www.ndrrmc.gov.ph"],
-   ["DSWD (DROMIC)","Family food packs and relief stockpile reports","Needs MOA","https://www.dswd.gov.ph"],
-   ["DOH","Medicine supply, health facility and hospital data","Needs MOA","https://doh.gov.ph"],
-   ["PAGASA","Typhoon, rainfall and weather warnings (for demand forecasting)","Public","https://www.pagasa.dost.gov.ph"],
-   ["UP Project NOAH","Flood hazard maps for safe route selection","Public","https://noah.up.edu.ph"],
-   ["PHIVOLCS / MGB","Earthquake, volcano and landslide hazard maps","Public","https://www.phivolcs.dost.gov.ph"],
-   ["PSA","Barangay population and demographics (elderly, PWD estimates)","Public","https://psa.gov.ph"],
-   ["Google Maps Platform","Directions API and Maps SDK for live routing","API key","https://developers.google.com/maps"]]
-  .map(x=>`<div class="card"><div class="row"><b>${x[0]}</b><span class="pill">${x[2]}</span></div><div class="mut">${x[1]}</div><a class="src" href="${x[3]}" target="_blank" rel="noopener">${x[3]}</a></div>`).join("");
+  v.innerHTML=`<p class="mut">${t("stock")}</p>`+(n.length?n.map(s=>`<div class="card"><b>${s.n}</b>`+[["🍚 "+t("food"),s.r[0]],["💧 "+t("water"),s.r[1]],["💊 "+t("medi"),s.r[2]]].map(x=>{const c=x[1]<=1?"b":x[1]<=3?"w":"ok";return `<div class="t-${c}"><div class="row"><span>${x[0]}</span><span class="bd">${x[1]} ${t("day")}${x[1]<=1?" – "+t("lowT"):""}</span></div><div class="bar"><i style="width:${Math.min(x[1]*12,100)}%"></i></div></div>`}).join("")+`</div>`).join(""):noneCard())+
+  `<h3>${t("src")}</h3><p class="mut">${t("srcP")}</p>`+
+  [["Local CDRRMO / MDRRMO","Official evacuation center list, capacity, live occupancy – primary source","moa","https://www.ndrrmc.gov.ph"],["NDRRMC / OCD","National situation reports, evacuee counts","pub","https://www.ndrrmc.gov.ph"],["DSWD (DROMIC)","Family food packs and relief stockpile reports","moa","https://www.dswd.gov.ph"],["DOH","Medicine supply, hospital and health facility data","moa","https://doh.gov.ph"],["PAGASA","Typhoon, rainfall and weather warnings","pub","https://www.pagasa.dost.gov.ph"],["Open-Meteo","Live weather used in this app (free, no key)","pub","https://open-meteo.com"],["USGS Earthquake feed","Live earthquake alerts used in this app","pub","https://earthquake.usgs.gov"],["UP Project NOAH","Flood hazard maps","pub","https://noah.up.edu.ph"],["PHIVOLCS / MGB","Earthquake, volcano and landslide hazards","pub","https://www.phivolcs.dost.gov.ph"],["PSA","Barangay population and demographics","pub","https://psa.gov.ph"],["Google Maps Platform","Directions API and Maps SDK","key","https://developers.google.com/maps"]]
+  .map(x=>`<div class="card"><div class="row"><b>${x[0]}</b><span class="pill">${t(x[2])}</span></div><div class="mut">${x[1]}</div><a class="src" href="${x[3]}" target="_blank" rel="noopener">${x[3]}</a></div>`).join("");
  }
  if(st.tab==="al"){
-  v.innerHTML=`<button class="btn" style="margin:0 0 12px" onclick="A.unshift(['Now','Test SMS sent to registered evacuees: shelter availability update.']);draw()">Simulate SMS broadcast</button>`+
-  A.map(a=>`<div class="card"><div class="mut">${a[0]}</div>${a[1]}</div>`).join("");
+  v.innerHTML=`<div class="card"><b>${t("settings")}</b><div class="row" style="margin-top:8px"><span>${t("langL")}</span><span><button class="btn s" style="margin:0 4px 0 0" onclick="setL('en')">English</button><button class="btn s" style="margin:0" onclick="setL('fil')">Filipino</button></span></div>
+  <button class="btn g" onclick="enN()">${t(st.nOk?"notifOn":"notifOff")}</button><button class="btn g" onclick="enLoc()">${t("upLoc")}</button><button class="btn" onclick="notify(t('ty_other'),t('testB'))">${t("test")}</button></div>`+
+  (A.length?A.map(a=>`<div class="card"><div class="mut">${a[0]}</div>${a[1]}</div>`).join(""):`<p class="mut">${t("noAl")}</p>`);
  }
 }
-function match(){
+async function match(){
  st.n=Math.max(1,+$("#fs").value||1);st.f={el:$("#el").checked,pw:$("#pw").checked,md:$("#md").checked};
- const go=l=>{st.loc=l||st.loc||[10.309,123.95];calc();showRes()};
- navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>go([p.coords.latitude,p.coords.longitude]),()=>go(),{timeout:4000}):go();
-}
-function calc(){
- const f=st.f,vul=f.el||f.pw||f.md,L=st.loc;
- st.res=S.filter(s=>s.cap-s.occ>=st.n).map(s=>{const d=hav(L[0],L[1],s.lat,s.lng),p=pct(s);let sc=100-d*8-p*.3;const why=[d.toFixed(1)+" km away",(s.cap-s.occ)+" slots free"];
-  if(vul&&s.med){sc+=25;why.push("Medical post on site")}
-  if(f.pw&&s.acc){sc+=20;why.push("Accessible facilities")}
-  return{s,sc,why}}).sort((a,b)=>b.sc-a.sc).slice(0,3);
+ if(!st.loc)await getLoc();
+ const f=st.f,vul=f.el||f.pw||f.md;
+ st.res=near().filter(s=>s.cap-s.occ>=st.n).map(s=>{let sc=100-s.d*8-pct(s)*.3;const why=[s.d.toFixed(1)+" "+t("km"),(s.cap-s.occ)+" "+t("slots")];
+  if(vul&&s.med){sc+=25;why.push(t("medPost"))}if(f.pw&&s.acc){sc+=20;why.push(t("accOk"))}return{s,sc,why}}).sort((a,b)=>b.sc-a.sc).slice(0,3);
+ showRes();
 }
 function showRes(){
  const el=$("#res");if(!el)return;
- if(!st.res.length){el.innerHTML=`<div class="card">No shelter has enough free slots. Alert the LGU for overflow sites.</div>`;return}
- el.innerHTML=`<h3>Recommended</h3>`+st.res.map((r,i)=>`<div class="card ${i?"":"top"}"><div class="row"><b>${i?"Option "+(i+1):"Best match"}: ${r.s.n}</b></div>
- <div class="mut" style="margin:4px 0">${r.why.join(" · ")}</div>
- <a class="btn s" href="${rt(r.s)}" target="_blank" rel="noopener">🗺️ Route</a> <button class="btn s" onclick="reserve(${r.s.id})">Reserve ${st.n} slot${st.n>1?"s":""}</button></div>`).join("")+`<p class="mut">Ranking weighs distance, crowding, and vulnerability needs (medical post, accessibility). Using ${navigator.geolocation?"your location or a default point":"a default point"}.</p>`;
+ if(!st.loc){el.innerHTML=locCard();return}
+ if(!st.res.length){el.innerHTML=`<div class="card">${t(near().length?"nofit":"none")}</div>`;return}
+ el.innerHTML=`<h3>${t("rec")}</h3>`+st.res.map((r,i)=>`<div class="card ${i?"":"top"}"><b>${i?t("opt")+" "+(i+1):t("best")}: ${r.s.n}</b><div class="mut" style="margin:4px 0">${r.why.join(" · ")}</div>
+ <a class="btn s" href="${rt(r.s)}" target="_blank" rel="noopener">🗺️ Route</a> <button class="btn s" onclick="reserve(${r.s.id})">${t("resv")} ${st.n}</button></div>`).join("")+`<p class="mut">${t("rank")}</p>`;
 }
-function reserve(id){const s=S.find(x=>x.id===id);s.occ=Math.min(s.cap,s.occ+st.n);A.unshift(["Now","Reserved "+st.n+" slot(s) at "+s.n+". Confirmation SMS sent to "+st.phone+"."]);st.res=null;tab("home")}
-setInterval(()=>{if(API)return;S.forEach(s=>{s.occ=Math.max(0,Math.min(s.cap,s.occ+Math.round(Math.random()*4-1.5)))});if(st.tab==="home"&&!$("#main").hidden)draw()},5000);
-try{const p=localStorage.getItem("vq");if(p){st.phone=p;enter()}}catch(e){}
+function reserve(id){const s=S.find(x=>x.id===id);s.occ=Math.min(s.cap,s.occ+st.n);A.unshift([new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}),t("resvD")+" "+st.n+" – "+s.n]);st.res=null;tab("home")}
+
+setInterval(()=>{if($("#main").hidden)return;if(API)srv();else{S.forEach(s=>{s.occ=Math.max(0,Math.min(s.cap,s.occ+Math.round(Math.random()*4-1.5)))});if(st.tab==="home")draw()}},30000);
+setInterval(()=>{if(!$("#main").hidden){hz();loadWx()}},120000);
+applyLang();
+{const p=ld("vq");if(p){st.phone=p;enter()}}
 </script></body></html>
