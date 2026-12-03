@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VacQuick Admin</title>
+<style>
+:root{--bg:#f3f6fb;--c:#fff;--ink:#0e1a2e;--m:#5a6a82;--p:#0a5cff;--ok:#12995a;--w:#d98a00;--b:#d23a3a;--l:#e1e7f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(160deg,#0a3fb8,#0a8fd9);color:#fff;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+header h1{margin:0;font-size:20px}main{max-width:1150px;margin:0 auto;padding:20px}
+.card{background:var(--c);border:1px solid var(--l);border-radius:14px;padding:16px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.stat b{display:block;font-size:26px}.stat small,.mut{color:var(--m)}
+nav{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+button,select,input,textarea{font:inherit;padding:8px 10px;border:1px solid var(--l);border-radius:8px;background:var(--c);color:var(--ink)}
+button{cursor:pointer;background:var(--p);color:#fff;border:0;font-weight:600}button.g{background:var(--l);color:var(--ink)}button.on{background:var(--ink);color:#fff}button.r{background:var(--b)}
+table{width:100%;border-collapse:collapse}th,td{padding:8px 6px;border-bottom:1px solid var(--l);text-align:left;vertical-align:middle}th{color:var(--m);font-weight:600;font-size:12px}
+td input[type=number]{width:70px}.tw{overflow-x:auto}
+.pill{padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;border:1px solid}.ok{color:var(--ok)}.w{color:var(--w)}.b{color:var(--b)}
+.err{color:var(--b)}#login{max-width:380px;margin:60px auto}#login input{width:100%;margin:6px 0}
+</style></head><body>
+<header><h1>🛟 VacQuick Admin</h1><div><span id="who"></span> <button class="g" id="lo" onclick="out()" hidden>Log out</button></div></header>
+<main>
+<div id="login" class="card">
+ <h3>Staff login</h3><p class="mut">Only registered CDRRMO and barangay numbers can sign in.</p>
+ <div id="s1"><input id="ph" type="tel" placeholder="Mobile number, e.g. 912 345 6789"><button onclick="send()">Send OTP</button></div>
+ <div id="s2" hidden><input id="cd" type="tel" maxlength="6" placeholder="6-digit code"><button onclick="ver()">Verify &amp; log in</button></div>
+ <p class="err" id="er"></p>
+</div>
+<div id="app" hidden>
+ <div class="grid" id="stats"></div>
+ <nav id="tabs"></nav>
+ <div id="v"></div>
+</div>
+</main>
+<script>
+const $=s=>document.querySelector(s);let tok=sessionStorage.getItem("t")||"",role=sessionStorage.getItem("r")||"",tab="shelters",ph="";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const tm=t=>new Date(t).toLocaleString();
+async function api(p,m="GET",b){const r=await fetch(p,{method:m,headers:{"Content-Type":"application/json",Authorization:"Bearer "+tok},body:b?JSON.stringify(b):undefined});if(r.status===401){out();throw 0}return r}
+async function post(p,b){const r=await fetch(p,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});return r}
+async function send(){let v=$("#ph").value.replace(/\D/g,"").replace(/^(63|0)/,"");if(!/^9\d{9}$/.test(v)){$("#er").textContent="Enter a valid PH number.";return}
+ ph="+63"+v;const r=await post("/staff/otp/send",{phone:ph});if(r.status===403){$("#er").textContent="This number is not registered as staff.";return}if(!r.ok){$("#er").textContent="Could not send code.";return}$("#er").textContent="";$("#s1").hidden=true;$("#s2").hidden=false}
+async function ver(){const r=await post("/staff/otp/verify",{phone:ph,code:$("#cd").value});if(!r.ok){$("#er").textContent="Wrong or expired code.";return}const j=await r.json();tok=j.token;role=j.role;sessionStorage.setItem("t",tok);sessionStorage.setItem("r",role);start()}
+function out(){tok="";role="";sessionStorage.clear();$("#app").hidden=true;$("#login").hidden=false;$("#lo").hidden=true;$("#who").textContent="";$("#s1").hidden=false;$("#s2").hidden=true}
+function start(){$("#login").hidden=true;$("#app").hidden=false;$("#lo").hidden=false;$("#who").textContent="Role: "+role;
+ const T=[["shelters","Shelters"],["requests","Requests"],["alerts","Alerts"],["audit","Audit log"],["model","Forecast model"]];
+ $("#tabs").innerHTML=T.map(x=>`<button class="${x[0]===tab?"on":"g"}" onclick="tab='${x[0]}';start()">${x[1]}</button>`).join("");draw()}
+async function draw(){
+ try{const S=await(await api("/api/shelters")).json(),R=await(await api("/api/requests")).json(),cap=S.reduce((a,s)=>a+s.cap,0),oc=S.reduce((a,s)=>a+s.occ,0);
+ $("#stats").innerHTML=[["Shelters",S.length],["Open",S.filter(s=>s.on!==false).length],["Occupied",Math.round(oc/cap*100)+"%"],["Pending requests",R.filter(r=>r.status==="pending").length],["Blocked roads",S.filter(s=>s.route==="blocked").length]].map(x=>`<div class="card stat"><b>${x[1]}</b><small>${x[0]}</small></div>`).join("");
+ const v=$("#v");
+ if(tab==="shelters")v.innerHTML=`<div class="card tw"><p class="mut">Edit values and press Save. Every change is written to the audit log. Sample data until the CDRRMO list is loaded.</p><table><tr><th>Center</th><th>Occupied</th><th>Capacity</th><th>Food (days)</th><th>Water</th><th>Medicine</th><th>Road status</th><th>Open</th><th></th></tr>`+
+  S.map(s=>`<tr id="r${s.id}"><td><b>${esc(s.n)}</b><br><span class="mut">${esc(s.g||"")}</span></td><td><input type="number" min="0" data-k="occ" value="${s.occ}"></td><td><input type="number" min="0" data-k="cap" value="${s.cap}"></td>${[0,1,2].map(i=>`<td><input type="number" min="0" data-k="r${i}" value="${s.r[i]}"></td>`).join("")}<td><select data-k="route">${["open","restricted","blocked"].map(o=>`<option ${s.route===o?"selected":""}>${o}</option>`).join("")}</select></td><td><input type="checkbox" data-k="on" ${s.on!==false?"checked":""}></td><td><button onclick="save(${s.id})">Save</button></td></tr>`).join("")+`</table></div>`;
+ if(tab==="requests")v.innerHTML=`<div class="card tw"><p class="mut">Recommendations are advisory. A staff member must confirm, change the shelter (override), or reject each request.</p><table><tr><th>Time</th><th>Resident</th><th>People</th><th>Needs</th><th>Shelter</th><th>Status</th><th></th></tr>`+
+  (R.length?R.map(r=>`<tr><td>${tm(r.ts)}</td><td>${esc(r.phone)}</td><td>${r.n}</td><td>${[r.flags.el&&"Elderly",r.flags.pw&&"PWD",r.flags.md&&"Medical"].filter(Boolean).join(", ")||"–"}</td><td>${r.status==="pending"?`<select id="q${r.id}">${S.map(s=>`<option value="${s.id}" ${s.id===r.shelterId?"selected":""}>${esc(s.n)}</option>`).join("")}</select>`:esc((S.find(s=>s.id===r.shelterId)||{}).n||"")}</td><td><span class="pill ${r.status==="confirmed"?"ok":r.status==="rejected"?"b":"w"}">${r.status}</span></td><td>${r.status==="pending"?`<button onclick="act(${r.id},'confirm')">Confirm</button> <button class="r" onclick="act(${r.id},'reject')">Reject</button>`:""}</td></tr>`).join(""):`<tr><td colspan=7 class="mut">No requests yet.</td></tr>`)+`</table></div>`;
+ if(tab==="alerts")v.innerHTML=["admin","cdrrmo"].includes(role)?`<div class="card"><h3>Broadcast alert</h3><p class="mut">Shown in the app of every resident within about 2 minutes.</p><select id="at"><option>fire</option><option>storm</option><option>flood</option><option>quake</option><option>other</option></select><br><br><textarea id="en" rows=2 style="width:100%" placeholder="Message (English)"></textarea><br><textarea id="fil" rows=2 style="width:100%" placeholder="Mensahe (Filipino)"></textarea><br><br><button onclick="alertSend()">Send alert</button> <span id="ao"></span></div>`:`<div class="card">Your role (${role}) cannot send alerts.</div>`;
+ if(tab==="audit"){const L=await(await api("/api/audit")).json();v.innerHTML=`<div class="card tw"><table><tr><th>Time</th><th>User</th><th>Action</th></tr>${L.map(a=>`<tr><td>${tm(a.ts)}</td><td>${esc(a.who)}</td><td>${esc(a.act)}</td></tr>`).join("")}</table></div>`}
+ if(tab==="model"){const M=await(await api("/api/model")).json(),m=M.models||{};v.innerHTML=`<div class="card"><h3>Demand forecast model</h3><p><span class="pill w">${esc(M.data_source||"n/a")} DATA</span> Random Forest Regression, scikit-learn. ${M.n_train||0} training rows, ${M.n_test||0} test rows.</p><table><tr><th>Model</th><th>MAE</th><th>RMSE</th></tr>${Object.entries(m).map(([k,x])=>`<tr><td>${k.replace(/_/g," ")}</td><td>${x.mae}</td><td>${x.rmse}</td></tr>`).join("")}</table><p class="mut">${esc(M.note||"")}</p></div>`}
+ }catch(e){}}
+async function save(id){const row=$("#r"+id),g=k=>row.querySelector(`[data-k="${k}"]`),b={occ:+g("occ").value,cap:+g("cap").value,r:[+g("r0").value,+g("r1").value,+g("r2").value],route:g("route").value,on:g("on").checked};
+ const r=await api("/api/shelters/"+id,"POST",b);alert(r.ok?"Saved":"Failed ("+r.status+")");draw()}
+async function act(id,a){const body={action:a};if(a==="confirm")body.shelterId=+$("#q"+id).value;const r=await api("/api/requests/"+id,"POST",body);if(!r.ok){const j=await r.json().catch(()=>({}));alert(j.error||"Failed")}draw()}
+async function alertSend(){const r=await api("/alerts","POST",{type:$("#at").value,en:$("#en").value,fil:$("#fil").value});$("#ao").textContent=r.ok?"Sent":"Failed "+r.status}
+if(tok)start();setInterval(()=>{if(tok&&tab==="requests")draw()},15000);
+</script></body></html>

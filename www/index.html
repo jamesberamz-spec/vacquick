@@ -113,7 +113,7 @@ avail:["Available","Bakante"],fill:["Filling","Napupuno"],near:["Near full","Hal
 route:["🗺️ Route in Google Maps","🗺️ Ruta sa Google Maps"],km:["km away","km ang layo"],sample:["Sample data. Real centers come from your CDRRMO list.","Sample data. Manggagaling ang totoong listahan sa CDRRMO."],
 intake:["Evacuee intake","Pagpaparehistro ng evacuee"],nppl:["Number of people","Bilang ng tao"],eld:["Elderly member","May senior citizen"],pwd:["Person with disability","May PWD"],mnd:["Urgent medical need","May agarang medikal na pangangailangan"],
 findBtn:["Find best shelter","Hanapin ang pinakamainam"],rec:["Recommended","Inirerekomenda"],best:["Best match","Pinakamainam"],opt:["Option","Opsyon"],slots:["slots free","bakante"],
-medPost:["Medical post on site","May medical post"],accOk:["Accessible facilities","Accessible ang pasilidad"],resv:["Reserve","Mag-reserve"],resvD:["Reserved slots:","Naka-reserve na slot:"],
+medPost:["Medical post on site","May medical post"],accOk:["Accessible facilities","Accessible ang pasilidad"],resv:["Request","Hilingin"],resvD:["Request sent for staff confirmation:","Naipadala ang hiling para sa kumpirmasyon ng staff:"],expt:["experimental","eksperimental"],rst:["⚠️ Road restricted","⚠️ Limitado ang daan"],blk:["⛔ Road blocked","⛔ Sarado ang daan"],conf:["Confirmed by staff:","Kinumpirma ng staff:"],rej:["Request not approved:","Hindi inaprubahan ang hiling:"],
 nofit:["No nearby shelter has enough free slots. Alert the LGU for overflow sites.","Walang malapit na shelter na may sapat na bakante. Ipaalam sa LGU."],rank:["Ranking weighs distance, crowding and special needs.","Batay ang ranggo sa layo, dami ng tao at espesyal na pangangailangan."],
 stock:["Sample stock levels (days of supply). Low stock alerts responders.","Sample na antas ng suplay (araw). Binabalaan ang responders kapag mababa."],food:["Food","Pagkain"],water:["Water","Tubig"],medi:["Medicine","Gamot"],day:["day(s)","araw"],lowT:["LOW","MABABA"],
 src:["Data sources & authorities to connect","Mga pinagkukunan ng datos"],srcP:["“Public” can be used now; “Needs MOA” needs a data-sharing agreement.","Magagamit agad ang “Public”; kailangan ng kasunduan ang “Needs MOA”."],pub:["Public","Public"],moa:["Needs MOA","Kailangan ng MOA"],key:["API key","API key"],
@@ -156,9 +156,9 @@ async function sendOtp(re){
 }
 async function verify(){
  let ok=false;
- if(API){try{const r=await fetch(API+"/otp/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone:st.phone,code:$("#otp").value})});ok=r.ok}catch(e){}}else ok=$("#otp").value===st.code;
+ if(API){try{const r=await fetch(API+"/otp/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone:st.phone,code:$("#otp").value})});ok=r.ok;if(ok)st.tok=(await r.json()).token}catch(e){}}else ok=$("#otp").value===st.code;
  if(!ok){$("#e2").textContent=t("wrong");return}
- sv("vq",st.phone);ld("vqP")?enter():show("perm");
+ sv("vq",st.phone);sv("vqT",st.tok||"");ld("vqP")?enter():show("perm");
 }
 function logout(){try{localStorage.removeItem("vq")}catch(e){}$("#otp").value="";show("login")}
 
@@ -184,6 +184,7 @@ async function hz(){
   const q=await(await fetch(`https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&latitude=${a}&longitude=${b}&maxradiuskm=300&minmagnitude=4&starttime=${s}&orderby=time&limit=3`)).json();
   q.features.forEach(f=>{if(fresh("q"+f.id))notify(t("eqT"),"M"+f.properties.mag+" – "+f.properties.place+". "+t("eqB"))})}catch(e){}
  if(API)try{(await(await fetch(API+"/alerts")).json()).forEach(x=>{if(fresh("a"+x.id))notify(t("ty_"+x.type)===("ty_"+x.type)?t("ty_other"):t("ty_"+x.type),(L==="fil"?x.fil:x.en)||x.en)})}catch(e){}
+ if(API&&st.tok)try{const q=await fetch(API+"/requests/mine",{headers:{Authorization:"Bearer "+st.tok}});if(q.ok)(await q.json()).forEach(x=>{if(x.status!=="pending"&&fresh("r"+x.id+x.status))notify(t(x.status==="confirmed"?"conf":"rej"),x.shelter||"")})}catch(e){}
 }
 
 /* ---------- Weather ---------- */
@@ -202,7 +203,7 @@ function wxCard(){
  return `<div class="wx ${w.lv==="HIGH"?"b":w.lv==="MODERATE"?"w":""}"><div class="row"><div><div class="big">${c[0]} ${Math.round(d.current.temperature_2m)}°C</div><div>${c[i]}</div></div><span class="bd" style="--x:#fff">${t(w.lv)}</span></div>
  <div style="margin-top:8px">🌧 ${d.daily.precipitation_probability_max[0]}% · ${w.rain} mm · 💨 ${w.wind} km/h</div>
  <div class="d3">${d.daily.time.map((x,k)=>{const q=WC(d.daily.weather_code[k]);return `<div><b>${new Date(x).toLocaleDateString(L==="fil"?"fil-PH":"en-PH",{weekday:"short"})}</b><br>${q[0]}<br>${Math.round(d.daily.temperature_2m_max[k])}°/${Math.round(d.daily.temperature_2m_min[k])}°<br>${d.daily.precipitation_sum[k]} mm</div>`}).join("")}</div>
- <div style="margin-top:8px;font-size:12px;opacity:.9">${t("risk")}: ${t(w.lv)}${st.fc&&st.fc.evacuees!=null?" · "+t("exp")+": "+st.fc.evacuees:""}</div></div>`;
+ <div style="margin-top:8px;font-size:12px;opacity:.9">${t("risk")}: ${t(w.lv)}${st.fc&&st.fc.evacuees!=null?" · "+t("exp")+": "+st.fc.evacuees+" ("+t("expt")+")":""}</div></div>`;
 }
 
 /* ---------- Data ---------- */
@@ -219,7 +220,7 @@ function tab(k){st.tab=k;$("#nav").innerHTML=T.map(x=>`<button class="${x[0]===k
 const locCard=()=>`<div class="card"><div>${t("locNeed")}</div><button class="btn" onclick="enLoc()">${t("locBtn")}</button></div>`;
 const noneCard=()=>st.loc?`<div class="card">${t("none")}</div>`:locCard();
 const card=s=>{const p=pct(s),x=tn(p);return `<div class="card t-${x}"><div class="row"><b>${s.n}${s.g?` <span class="chip">${s.g}</span>`:""}</b><span class="bd">${lb(p)}</span></div><div class="bar"><i style="width:${Math.min(p,100)}%"></i></div>
-<div class="row"><span class="mut">${s.occ}/${s.cap} ${t("ppl")} · ${s.d.toFixed(1)} ${t("km")}</span><span>${s.med?`<span class="chip">${t("med")}</span>`:""}${s.acc?`<span class="chip">${t("acc")}</span>`:""}</span></div>
+<div class="row"><span class="mut">${s.occ}/${s.cap} ${t("ppl")} · ${s.d.toFixed(1)} ${t("km")}</span><span>${s.med?`<span class="chip">${t("med")}</span>`:""}${s.acc?`<span class="chip">${t("acc")}</span>`:""}${s.route==="restricted"?`<span class="chip">${t("rst")}</span>`:""}${s.route==="blocked"?`<span class="chip">${t("blk")}</span>`:""}</span></div>
 <a class="btn s" href="${rt(s)}" target="_blank" rel="noopener">${t("route")}</a></div>`};
 function draw(){
  const v=$("#v"),n=near();
@@ -247,8 +248,8 @@ async function match(){
  st.n=Math.max(1,+$("#fs").value||1);st.f={el:$("#el").checked,pw:$("#pw").checked,md:$("#md").checked};
  if(!st.loc)await getLoc();
  const f=st.f,vul=f.el||f.pw||f.md;
- st.res=near().filter(s=>s.cap-s.occ>=st.n).map(s=>{let sc=100-s.d*8-pct(s)*.3;const why=[s.d.toFixed(1)+" "+t("km"),(s.cap-s.occ)+" "+t("slots")];
-  if(vul&&s.med){sc+=25;why.push(t("medPost"))}if(f.pw&&s.acc){sc+=20;why.push(t("accOk"))}return{s,sc,why}}).sort((a,b)=>b.sc-a.sc).slice(0,3);
+ st.res=near().filter(s=>s.cap-s.occ>=st.n&&s.route!=="blocked"&&s.on!==false).map(s=>{let sc=100-s.d*8-pct(s)*.3-(s.route==="restricted"?20:0);const why=[s.d.toFixed(1)+" "+t("km"),(s.cap-s.occ)+" "+t("slots")];
+  if(vul&&s.med){sc+=25;why.push(t("medPost"))}if(f.pw&&s.acc){sc+=20;why.push(t("accOk"))}if(s.route==="restricted")why.push(t("rst"));return{s,sc,why}}).sort((a,b)=>b.sc-a.sc).slice(0,3);
  showRes();
 }
 function showRes(){
@@ -258,10 +259,12 @@ function showRes(){
  el.innerHTML=`<h3>${t("rec")}</h3>`+st.res.map((r,i)=>`<div class="card ${i?"":"top"}"><b>${i?t("opt")+" "+(i+1):t("best")}: ${r.s.n}</b><div class="mut" style="margin:4px 0">${r.why.join(" · ")}</div>
  <a class="btn s" href="${rt(r.s)}" target="_blank" rel="noopener">🗺️ Route</a> <button class="btn s" onclick="reserve(${r.s.id})">${t("resv")} ${st.n}</button></div>`).join("")+`<p class="mut">${t("rank")}</p>`;
 }
-function reserve(id){const s=S.find(x=>x.id===id);s.occ=Math.min(s.cap,s.occ+st.n);A.unshift([new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}),t("resvD")+" "+st.n+" – "+s.n]);st.res=null;tab("home")}
+async function reserve(id){const s=S.find(x=>x.id===id),tm=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});let ok=true;
+ if(API){try{const r=await fetch(API+"/requests",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+st.tok},body:JSON.stringify({shelterId:id,n:st.n,flags:st.f})});if(r.status===401){logout();return}ok=r.ok}catch(e){ok=false}}
+ A.unshift([tm,ok?t("resvD")+" "+st.n+" – "+s.n:t("sendErr")]);st.res=null;tab("al")}
 
 setInterval(()=>{if($("#main").hidden)return;if(API)srv();else{S.forEach(s=>{s.occ=Math.max(0,Math.min(s.cap,s.occ+Math.round(Math.random()*4-1.5)))});if(st.tab==="home")draw()}},30000);
 setInterval(()=>{if(!$("#main").hidden){hz();loadWx()}},120000);
 applyLang();
-{const p=ld("vq");if(p){st.phone=p;enter()}}
+{const p=ld("vq");if(p){st.phone=p;st.tok=ld("vqT")||"";enter()}}
 </script></body></html>
